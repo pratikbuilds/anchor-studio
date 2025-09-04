@@ -1,52 +1,60 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
-import { useWallet } from "@jup-ag/wallet-adapter";
-import { useCallback } from "react";
-import { PublicKey } from "@solana/web3.js";
-import { BN } from "@coral-xyz/anchor";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+
 import {
-  Loader2,
+  CheckCircle2,
   Code,
-  Terminal,
   Copy,
   ExternalLink,
-  CheckCircle2,
-  XCircle,
+  Loader2,
   Rocket,
+  Terminal,
   Wallet as WalletIcon,
-} from "lucide-react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import Link from "next/link";
+  XCircle,
+} from 'lucide-react';
+import Link from 'next/link';
+import { toast } from 'sonner';
 
-import useProgramStore from "@/lib/stores/program-store";
-import NoProgramFound from "@/components/no-program";
-import { Button } from "@/components/ui/button";
+import NoProgramFound from '@/components/no-program';
+import { TypeInput } from '@/components/type-input';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
-import { toast } from "sonner";
-import { TypeInput } from "@/components/type-input";
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/tabs';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+import useProgramStore from '@/lib/stores/program-store';
+import { BN } from '@coral-xyz/anchor';
 import {
   IdlInstruction,
   IdlInstructionAccount,
-  IdlType,
-} from "@coral-xyz/anchor/dist/cjs/idl";
+} from '@coral-xyz/anchor/dist/cjs/idl';
+import { useWallet } from '@jup-ag/wallet-adapter';
+import { PublicKey } from '@solana/web3.js';
 
 export default function InstructionBuilderPage() {
   const { program, programDetails } = useProgramStore();
@@ -129,6 +137,8 @@ export default function InstructionBuilderPage() {
             case "u256":
             case "i256":
               return value ? new BN(value) : new BN(0);
+            case "pubkey":
+              return value ? new PublicKey(value) : null;
             default:
               return value;
           }
