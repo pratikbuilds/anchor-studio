@@ -41,6 +41,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { IdlField, IdlTypeDef } from "@coral-xyz/anchor/dist/cjs/idl";
+import { BN } from "@coral-xyz/anchor";
 
 // Copy button component
 const CopyButton = ({
@@ -164,10 +165,19 @@ export function AccountTable({ data, accountType }: AccountTableProps) {
             switch (fieldType) {
               case "pubkey":
                 return value?.toString() || "";
+              case "u256":
+              case "u128":
               case "u64":
+              case "i256":
+              case "i128":
+              case "i64":
+                return value ? (value as BN).toNumber() : value;
               case "u32":
               case "u16":
               case "u8":
+              case "i32":
+              case "i16":
+              case "i8":
                 return value ? value.toString() : "0";
               case "bool":
                 return value ? "Yes" : "No";
